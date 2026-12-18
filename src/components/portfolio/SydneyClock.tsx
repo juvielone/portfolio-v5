@@ -2,18 +2,27 @@
 
 import { useSyncExternalStore } from "react";
 
+const REDUCE = "(prefers-reduced-motion: reduce)";
+const reduced = () => window.matchMedia(REDUCE).matches;
+
 const format = () =>
   new Date().toLocaleTimeString("en-AU", {
     timeZone: "Australia/Sydney",
     hour: "2-digit",
     minute: "2-digit",
-    second: "2-digit",
+    second: reduced() ? undefined : "2-digit",
     hour12: true,
   });
 
+// Reduced motion: drop the ticking seconds and only update once the minute changes.
 const subscribe = (tick: () => void) => {
   const id = setInterval(tick, 1000);
-  return () => clearInterval(id);
+  const query = window.matchMedia(REDUCE);
+  query.addEventListener("change", tick);
+  return () => {
+    clearInterval(id);
+    query.removeEventListener("change", tick);
+  };
 };
 
 export default function SydneyClock() {
@@ -21,8 +30,8 @@ export default function SydneyClock() {
   const time = useSyncExternalStore(subscribe, format, () => null);
 
   return (
-    <p className="mt-1 font-mono text-xs tabular-nums text-muted-foreground/80">
-      {time ?? "--:--:-- --"} local time
+    <p className="mt-1 font-mono text-xs tabular-nums text-muted-foreground">
+      {time ?? "--:--"} local time
     </p>
   );
 }

@@ -1,5 +1,7 @@
 export const SITE_NAME = "Juvielone Lagos";
 
+export const SITE_ROLE = "Full-stack developer";
+
 export const SITE_DESCRIPTION =
   "Full-stack developer in Sydney building web apps and AI-powered tools that make messy workflows simple.";
 

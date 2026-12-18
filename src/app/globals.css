@@ -6,11 +6,11 @@
   --background: 210 40% 98%;
   --foreground: 222 47% 11%;
   --card: 0 0% 100%;
-  --primary: 12 78% 42%;
+  --primary: 184 100% 25%;
   --primary-foreground: 0 0% 100%;
   --muted-foreground: 215 16% 42%;
-  --accent: 18 80% 94%;
-  --accent-foreground: 12 70% 32%;
+  --accent: 184 60% 94%;
+  --accent-foreground: 184 100% 20%;
   --border: 214 32% 89%;
 }
 
@@ -18,11 +18,11 @@
   --background: 216 33% 3%;
   --foreground: 214 32% 91%;
   --card: 213 24% 7%;
-  --primary: 16 90% 64%;
+  --primary: 172 66% 50%;
   --primary-foreground: 216 33% 3%;
   --muted-foreground: 215 20% 65%;
-  --accent: 16 40% 13%;
-  --accent-foreground: 18 90% 74%;
+  --accent: 172 40% 12%;
+  --accent-foreground: 172 66% 60%;
   --border: 215 20% 14%;
 }
 
@@ -37,8 +37,8 @@
   --color-accent-foreground: hsl(var(--accent-foreground));
   --color-border: hsl(var(--border));
 
-  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-host-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-host-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --animate-hero-in: hero-in 1s ease both;
