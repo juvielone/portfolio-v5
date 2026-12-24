@@ -1,0 +1,68 @@
+/* --sun (0..1) is set from Sydney's time of day: 0 = night, 1 = midday. */
+.horizon-bg {
+  --sun: 0.6;
+  --glow: calc(0.16 + var(--sun) * 0.16);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.dark .horizon-bg {
+  --glow: calc(0.14 + var(--sun) * 0.14);
+}
+
+/* Dot lattice, clearest near the top and fading out down the page. */
+.horizon-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(hsl(var(--foreground) / 0.16) 1px, transparent 1.6px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 95% 80% at 50% 0%, #000 10%, transparent 80%);
+}
+
+/* The sun: a teal glow that sits higher and brighter as the Sydney day goes on. */
+.horizon-bg::after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: calc(-30% + var(--sun) * 12%);
+  height: 80%;
+  background: radial-gradient(ellipse 45% 40% at 50% 50%, hsl(var(--primary) / var(--glow)), transparent 72%);
+  animation: horizon-breathe 18s ease-in-out infinite alternate;
+  transition: top 4s ease-out;
+}
+
+/* The horizon itself: a hairline the glow rests on. */
+.horizon-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(10% + var(--sun) * 12%);
+  height: 1px;
+  background: linear-gradient(to right, transparent, hsl(var(--primary) / 0.45) 50%, transparent);
+  mask-image: linear-gradient(to right, transparent 10%, #000 50%, transparent 90%);
+  transition: top 4s ease-out;
+}
+
+@keyframes horizon-breathe {
+  from {
+    transform: translateX(-5%) scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: translateX(5%) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .horizon-bg::after {
+    animation: none;
+  }
+  .horizon-bg::after,
+  .horizon-line {
+    transition: none;
+  }
+}

@@ -3,6 +3,7 @@ import AboutSection from "@/components/portfolio/AboutSection";
 import ExperienceSection from "@/components/portfolio/ExperienceSection";
 import ProjectsSection from "@/components/portfolio/ProjectsSection";
 import ContactSection from "@/components/portfolio/ContactSection";
+import BackgroundSwitcher from "@/components/portfolio/BackgroundSwitcher";
 import { SITE_NAME, SITE_ROLE, SITE_URL } from "@/content/site";
 
 const personJsonLd = {
@@ -23,6 +24,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
       />
+      <BackgroundSwitcher />
       <SiteHeader />
       <div className="relative z-10 mx-auto max-w-[42rem] px-6">
         <main>
