@@ -5,9 +5,6 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useTheme } from "next-themes";
 import ShapeGrid from "./ShapeGrid";
 import Grainient from "./Grainient";
-import HorizonBackground from "./HorizonBackground";
-import AsciiBlackHole from "./AsciiBlackHole";
-import GradientBackground from "./GradientBackground";
 
 type Option = {
   id: string;
@@ -38,7 +35,7 @@ const OPTIONS: Option[] = [
     id: "grainient",
     label: "Grainient",
     render: (dark) => (
-      <div className="h-full w-full opacity-55">
+      <div className="h-full w-full opacity-70">
         <Grainient
           key={dark ? "dark" : "light"}
           colors={
@@ -48,7 +45,7 @@ const OPTIONS: Option[] = [
           }
           angle={160}
           flow={0.6}
-          speed={0.5}
+          speed={0.1}
           silk={0.15}
           saturation={0.75}
           grainAmount={0.03}
@@ -56,21 +53,6 @@ const OPTIONS: Option[] = [
         />
       </div>
     ),
-  },
-  {
-    id: "horizon",
-    label: "Horizon (Claude)",
-    render: () => <HorizonBackground />,
-  },
-  {
-    id: "ascii-black-hole",
-    label: "ASCII Black Hole",
-    render: (dark) => <AsciiBlackHole dark={dark} />,
-  },
-  {
-    id: "gradient",
-    label: "Gradient (Claude)",
-    render: () => <GradientBackground />,
   },
 ];
 
