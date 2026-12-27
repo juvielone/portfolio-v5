@@ -5,11 +5,15 @@ import SydneyClock from "./SydneyClock";
 import { GithubIcon, LinkedinIcon, XIcon } from "./BrandIcons";
 import { SOCIALS, type Social } from "@/content/data";
 
-const ICONS: Record<Social["label"], typeof XIcon> = { LinkedIn: LinkedinIcon, GitHub: GithubIcon, X: XIcon };
+const ICONS: Record<Social["label"], typeof XIcon> = {
+  LinkedIn: LinkedinIcon,
+  GitHub: GithubIcon,
+  X: XIcon,
+};
 
 export default function AboutSection() {
   return (
-    <section id="about" className="scroll-mt-24 pt-20 sm:pt-28">
+    <section id="about" className="scroll-mt-24 md:pt-12 sm:pt-28">
       <div className="flex items-center gap-4">
         <Image
           src="/hero/profile.png"
@@ -34,14 +38,23 @@ export default function AboutSection() {
           </span>
           uvie Lagos
         </span>
-        <span className="mt-3 block text-[0.42em] font-normal tracking-tight text-muted-foreground">Full-stack developer</span>
+        <span className="mt-3 block text-[0.42em] font-normal tracking-tight text-muted-foreground">
+          full-stack developer
+        </span>
       </h1>
-      <p className="mt-8 max-w-xl animate-hero-in text-xl leading-snug text-pretty" style={{ animationDelay: "160ms" }}>
+      <p
+        className="mt-8 max-w-xl animate-hero-in text-xl leading-snug text-pretty"
+        style={{ animationDelay: "160ms" }}
+      >
         I build web apps and AI-powered tools that make messy workflows simple.
       </p>
-      <p className="mt-5 max-w-xl animate-hero-in text-base text-muted-foreground" style={{ animationDelay: "220ms" }}>
-        I specialise in high-performance web systems with Next.js, TypeScript, and C#/.NET. I care about clean
-        architecture, scalable cloud systems, and thoughtful UI design that makes complex tools feel direct.
+      <p
+        className="mt-5 max-w-xl animate-hero-in text-base text-muted-foreground"
+        style={{ animationDelay: "220ms" }}
+      >
+        I specialise in high-performance web systems with Next.js, TypeScript,
+        and C#/.NET. I care about clean architecture, scalable cloud systems,
+        and thoughtful UI design that makes complex tools feel direct.
       </p>
       <div className="animate-hero-in" style={{ animationDelay: "280ms" }}>
         <HeroActions />
