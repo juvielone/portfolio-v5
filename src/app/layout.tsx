@@ -4,6 +4,9 @@ import { ThemeProvider } from "next-themes";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/content/site";
 import "./globals.css";
 
+// Decides before first paint whether the J intro plays (once per session).
+const INTRO_SCRIPT = `try{if(!sessionStorage.getItem("intro-seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.intro="play"}sessionStorage.setItem("intro-seen","1")}catch(e){}`;
+
 const hostGrotesk = Host_Grotesk({ variable: "--font-host-grotesk", subsets: ["latin"] });
 // Only the clock uses mono, so it isn't preloaded ahead of the hero.
 const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"], preload: false });
@@ -37,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${hostGrotesk.variable} ${jetbrainsMono.variable}`}
     >
       <body suppressHydrationWarning>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {children}
         </ThemeProvider>

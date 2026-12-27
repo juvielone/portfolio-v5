@@ -93,3 +93,34 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+/* J intro: html[data-intro] is set by the inline script in layout.tsx. */
+.intro-overlay {
+  display: none;
+  transition: background-color 0.5s ease;
+}
+
+html[data-intro] .intro-overlay {
+  display: block;
+}
+
+html[data-intro="play"] body {
+  overflow: hidden;
+}
+
+html[data-intro="play"] .animate-hero-in {
+  animation-play-state: paused;
+}
+
+html[data-intro="play"] [data-intro-target] {
+  visibility: hidden;
+}
+
+html[data-intro="reveal"] .intro-overlay {
+  background-color: transparent;
+  pointer-events: none;
+}
+
+html[data-intro="reveal"] .intro-mark {
+  visibility: hidden;
+}

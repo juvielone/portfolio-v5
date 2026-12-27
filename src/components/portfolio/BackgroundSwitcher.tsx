@@ -9,7 +9,11 @@ import HorizonBackground from "./HorizonBackground";
 import AsciiBlackHole from "./AsciiBlackHole";
 import GradientBackground from "./GradientBackground";
 
-type Option = { id: string; label: string; render: (dark: boolean) => ReactNode };
+type Option = {
+  id: string;
+  label: string;
+  render: (dark: boolean) => ReactNode;
+};
 
 const OPTIONS: Option[] = [
   { id: "none", label: "None", render: () => null },
@@ -34,25 +38,40 @@ const OPTIONS: Option[] = [
     id: "grainient",
     label: "Grainient",
     render: (dark) => (
-      <Grainient
-        key={dark ? "dark" : "light"}
-        colors={
-          dark
-            ? ["#050709", "#07171a", "#0b3330", "#11564f", "#1a7a70"]
-            : ["#f5f8fb", "#e4f3f2", "#c9e8e5", "#a6d8d3", "#84c7c1"]
-        }
-        angle={160}
-        flow={0.9}
-        speed={0.7}
-        silk={0.3}
-        grainAmount={0.06}
-        clickSwirl={false}
-      />
+      <div className="h-full w-full opacity-55">
+        <Grainient
+          key={dark ? "dark" : "light"}
+          colors={
+            dark
+              ? ["#050709", "#06120f", "#0a2421", "#0f3a35"]
+              : ["#f5f8fb", "#edf5f5", "#dcedeb", "#c8e3e0"]
+          }
+          angle={160}
+          flow={0.6}
+          speed={0.5}
+          silk={0.15}
+          saturation={0.75}
+          grainAmount={0.03}
+          clickSwirl={false}
+        />
+      </div>
     ),
   },
-  { id: "horizon", label: "Horizon (Claude)", render: () => <HorizonBackground /> },
-  { id: "ascii-black-hole", label: "ASCII Black Hole", render: (dark) => <AsciiBlackHole dark={dark} /> },
-  { id: "gradient", label: "Gradient (Claude)", render: () => <GradientBackground /> },
+  {
+    id: "horizon",
+    label: "Horizon (Claude)",
+    render: () => <HorizonBackground />,
+  },
+  {
+    id: "ascii-black-hole",
+    label: "ASCII Black Hole",
+    render: (dark) => <AsciiBlackHole dark={dark} />,
+  },
+  {
+    id: "gradient",
+    label: "Gradient (Claude)",
+    render: () => <GradientBackground />,
+  },
 ];
 
 const STORAGE_KEY = "bg-preview";

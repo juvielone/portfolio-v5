@@ -29,7 +29,9 @@ export default function AboutSection() {
       <h1 className="mt-10 font-heading text-[clamp(2.75rem,8vw,4.75rem)] font-semibold leading-none tracking-[-0.04em] text-balance">
         <span className="sr-only">Juvie Lagos </span>
         <span aria-hidden="true">
-          <JMark className="mr-[0.03em] inline-block h-[0.7em] w-[0.705em] align-baseline text-primary" />
+          <span data-intro-target>
+            <JMark className="mr-[0.03em] inline-block h-[0.7em] w-[0.705em] align-baseline text-primary" />
+          </span>
           uvie Lagos
         </span>
         <span className="mt-3 block text-[0.42em] font-normal tracking-tight text-muted-foreground">Full-stack developer</span>
